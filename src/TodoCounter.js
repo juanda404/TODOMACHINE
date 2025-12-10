@@ -1,5 +1,9 @@
-function TodoCounter() {
-  return <h1>You have 4 of 5 To does</h1>;
+function TodoCounter({ total, completed }) {
+  return (
+    <h1>
+      You have {completed} of {total} To does
+    </h1>
+  );
 }
 
 export { TodoCounter };

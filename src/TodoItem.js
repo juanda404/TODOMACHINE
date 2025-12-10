@@ -1,12 +1,9 @@
-function TodoItem() {
+function TodoItem(props) {
   return (
     <li>
-      <span>V</span>
-      <p>
-        Veniam minim quis esse laboris culpa irure veniam elit sint dolore
-        cupidatat.
-      </p>
-      <span></span>
+      <span>V{props.completed}</span>
+      <p>{props.texto}</p>
+      <span>X</span>
     </li>
   );
 }
