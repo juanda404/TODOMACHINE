@@ -1,25 +1,22 @@
 import "./App.css";
+import { TodoCounter } from "./TodoCounter";
+import { TodoSearch } from "./TodoSearch";
+import { TodoList } from "./TodoList";
+import { TodoItem } from "./TodoItem";
+import { CreateTodoButton } from "./CreateTodoButton";
 
 function App() {
   return (
-    <div>
-      <TodoItem />
-      <TodoItem />
-      <TodoItem />
+    <div className="App">
+      <TodoCounter />
+      <TodoSearch />
+      <TodoList>
+        <TodoItem />
+        <TodoItem />
+        <TodoItem />
+      </TodoList>
+      <CreateTodoButton />
     </div>
-  );
-}
-
-function TodoItem() {
-  return (
-    <li>
-      <span>V</span>
-      <p>
-        Veniam minim quis esse laboris culpa irure veniam elit sint dolore
-        cupidatat.
-      </p>
-      <span></span>
-    </li>
   );
 }
 
