@@ -1,4 +1,5 @@
 import "./TodoItem.css";
+import { FaCheck, FaTimes } from "react-icons/fa";
 
 function TodoItem(props) {
   return (
@@ -7,13 +8,13 @@ function TodoItem(props) {
         className={`Icon Icon-check ${props.completed && "Icon-check--active"}`}
         onClick={props.onCompleted}
       >
-        V{props.completed}
+        <FaCheck /> {props.completed}
       </span>
       <p className={`TodoItem-p  ${props.completed && "TodoItem-p--complete"}`}>
         {props.texto}
       </p>
       <span className={`Icon Icon-delete`} onClick={props.onDelete}>
-        X
+        <FaTimes />
       </span>
     </li>
   );
