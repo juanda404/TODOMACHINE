@@ -17,18 +17,28 @@ import { CreateTodoButton } from "./CreateTodoButton";
 // localStorage.setItem('TODOS_V1',JSON.stringify(defaultTodos));
 //localStorage.removeItem('TODOS_V1');
 
-function App() {
-  const localStorageTodos = localStorage.getItem("TODOS_V1");
-  let parsedTodos;
-
-  if (!localStorageTodos) {
-    localStorage.setItem("TODOS_V1", JSON.stringify([]));
-    parsedTodos = [];
+//Custom Hook
+function useLocalStorage(itemName, initialValue) {
+  const localStorageItem = localStorage.getItem(itemName);
+  let parsedItem;
+  if (!localStorageItem) {
+    localStorage.setItem(itemName, JSON.stringify(initialValue));
+    parsedItem = initialValue;
   } else {
-    parsedTodos = JSON.parse(localStorageTodos);
+    parsedItem = JSON.parse(localStorageItem);
   }
 
-  const [todos, setTodos] = useState(parsedTodos);
+  const [item, setItem] = useState(parsedItem);
+  //funcion que actualiza el estado y el localstorage
+  const saveItem = (newItem) => {
+    localStorage.setItem(itemName, JSON.stringify(newItem));
+    setItem(newItem);
+  };
+  return [item, saveItem];
+}
+
+function App() {
+  const [todos, saveTodos] = useLocalStorage("TODOS_V1", []);
   const [searchValue, setSearchValue] = useState("");
   //Estados derivados a partir de estados
   const completedTodos = todos.filter((todo) => !!todo.completed).length; //Doble !! combierte en boleano
@@ -40,12 +50,6 @@ function App() {
   });
 
   //funcion actualizadora del estado completo
-  //funcion que actualiza el estado y el localstorage
-  const saveTodos = (newtodos) => {
-    localStorage.setItem("TODOS_V1", JSON.stringify(newtodos));
-    setTodos(newtodos);
-  };
-
   const completeTodo = (texto) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
