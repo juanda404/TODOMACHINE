@@ -2,16 +2,15 @@ import "./TodoCounter.css";
 
 function TodoCounter({ total, completed }) {
   let message;
-  if (total === completed) {
-    message = "Congratulation you have finished all todos";
-  }
-  // if (total > 0 && completed === 0) {
-  //   message = "You haven't Todo yet";
-  // }
-  else {
+
+  if (total === 0) {
+    message = "You don't have any TODOs yet";
+  } else if (total === completed) {
+    message = "🎉 Congratulations! You have finished all TODOs";
+  } else {
     message = (
       <>
-        You have <span>{completed}</span> of <span>{total}</span> To does
+        You have <span>{completed}</span> of <span>{total}</span> TODOs
       </>
     );
   }
