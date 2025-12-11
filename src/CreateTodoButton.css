@@ -1,0 +1,21 @@
+.CreateTodoButton {
+  position: fixed;
+  background: #1e5eff;
+  bottom: 40px;
+  right: 40px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.4rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 20px #1e5eff55;
+  transition: 0.3s ease;
+}
+
+.CreateTodoButton:hover {
+  transform: rotate(224deg);
+}

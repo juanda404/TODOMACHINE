@@ -1,0 +1,32 @@
+.TodoSearch {
+  width: 100%;
+  padding: 14px 20px;
+  color: #0a1a2f;
+
+  background: #ffffff;
+  border: 2px solid #afcbff;
+  border-radius: 14px;
+
+  outline: none;
+  transition: 0.25s ease;
+  margin: 20px 0;
+
+  box-shadow: 0 2px 5px rgba(30, 94, 255, 0.08);
+}
+
+/* Estilo al escribir */
+.TodoSearch:focus {
+  border-color: #1e5eff;
+  box-shadow: 0 0 8px rgba(30, 94, 255, 0.4);
+  transform: scale(1.01);
+}
+
+/* Placeholder suave */
+.TodoSearch::placeholder {
+  color: #94a3b8;
+}
+
+/* Pequeña animación cuando pasa el mouse */
+.TodoSearch:hover {
+  border-color: #1e5eff;
+}

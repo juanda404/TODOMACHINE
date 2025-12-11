@@ -16,7 +16,7 @@ const defaultTodos = [
 function App() {
   return (
     <>
-      <TodoCounter total={35} completed={16} />
+      <TodoCounter total={27} completed={16} />
       <TodoSearch />
       <TodoList>
         {defaultTodos.map((todo) => (

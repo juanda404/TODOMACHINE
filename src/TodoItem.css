@@ -1,0 +1,70 @@
+.TodoItem {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 2px solid #afcbff;
+  padding: 16px 20px;
+  border-radius: 16px;
+  gap: 16px;
+  transition: 0.25s ease;
+  margin-bottom: 14px;
+  box-shadow: 0px 5px 50px rgba(32, 35, 41, 0.15);
+}
+
+.TodoItem-p:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 10px #1e5eff22;
+}
+
+.TodoItem-p:focus {
+  box-shadow: 0 0 8px #1e5eff55;
+}
+
+.TodoItem-p {
+  flex: 1;
+  font-size: 1.1rem;
+  color: #0a1a2f;
+  margin: 0;
+}
+
+.TodoItem-p--complete {
+  text-decoration: line-through;
+  color: #7a8baa;
+}
+
+.Icon {
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s ease;
+}
+
+.Icon-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #1e5eff;
+  background: #e8f1ff;
+  color: #0a1a2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Icon-check--active {
+  background: #1e5eff;
+  color: white;
+}
+
+.Icon-delete {
+  font-size: 1.4rem;
+  color: #0a1a2f;
+}
+
+.Icon-delete:hover {
+  color: #ff3b3b;
+  transform: scale(1.1);
+}

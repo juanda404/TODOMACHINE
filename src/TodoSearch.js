@@ -1,5 +1,7 @@
+import "./TodoSearch.css";
+
 function TodoSearch() {
-  <input placeholder="clean the house" />;
+  return <input placeholder="clean the house" className="TodoSearch" />;
 }
 
 export { TodoSearch };

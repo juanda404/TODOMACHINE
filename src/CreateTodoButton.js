@@ -1,4 +1,6 @@
+import "./CreateTodoButton.css";
+
 function CreateTodoButton() {
-  return <button>Add +</button>;
+  return <button className="CreateTodoButton">+</button>;
 }
 export { CreateTodoButton };

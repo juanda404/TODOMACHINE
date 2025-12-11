@@ -1,0 +1,10 @@
+.TodoCounter {
+  text-align: center;
+  font-weight: 600;
+  color: #0a1a2f;
+}
+
+.TodoCounter span {
+  color: #1e5eff;
+  font-weight: 700;
+}
