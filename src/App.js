@@ -27,6 +27,21 @@ function App() {
     return todoTexto.includes(searchTexto);
   });
 
+  //funcion actualizadora del estado completo
+  const completeTodo = (texto) => {
+    const newTodos = [...todos];
+    const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
+    newTodos[todoIndex].completed = true;
+    setTodos(newTodos);
+  };
+
+  const deleteTodo = (texto) => {
+    const newTodos = [...todos];
+    const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
+    newTodos.splice(todoIndex, 1); //metodo splice el indice donde cortar y que posicion quitar
+    setTodos(newTodos);
+  };
+
   return (
     <>
       <TodoCounter total={totalTodos} completed={completedTodos} />
@@ -37,6 +52,8 @@ function App() {
             key={todo.texto}
             texto={todo.texto}
             completed={todo.completed}
+            onCompleted={() => completeTodo(todo.texto)}
+            onDelete={() => deleteTodo(todo.texto)}
           />
         ))}
       </TodoList>
