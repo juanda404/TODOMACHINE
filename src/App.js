@@ -6,17 +6,29 @@ import { TodoList } from "./TodoList";
 import { TodoItem } from "./TodoItem";
 import { CreateTodoButton } from "./CreateTodoButton";
 
-const defaultTodos = [
-  { texto: "Cupidatat voluptate sunim nostrud veniam non.", completed: true },
-  { texto: "Ex irure et nostrud dolore eat mollit magna.", completed: false },
-  { texto: "Tempor consectetur dol Lorem.", completed: true },
-  { texto: "Id est id in excepteur anim adipisicing.", completed: false },
-  { texto: "Labore consectetur culpa quis occaecat.", completed: false },
-  { texto: "LALALALA.", completed: true },
-];
+// const defaultTodos = [
+//   { texto: "Cupidatat voluptate sunim nostrud veniam non.", completed: true },
+//   { texto: "Ex irure et nostrud dolore eat mollit magna.", completed: false },
+//   { texto: "Tempor consectetur dol Lorem.", completed: true },
+//   { texto: "Id est id in excepteur anim adipisicing.", completed: false },
+//   { texto: "Labore consectetur culpa quis occaecat.", completed: false },
+//   { texto: "LALALALA.", completed: true },
+// ];
+// localStorage.setItem('TODOS_V1',JSON.stringify(defaultTodos));
+//localStorage.removeItem('TODOS_V1');
 
 function App() {
-  const [todos, setTodos] = useState(defaultTodos);
+  const localStorageTodos = localStorage.getItem("TODOS_V1");
+  let parsedTodos;
+
+  if (!localStorageTodos) {
+    localStorage.setItem("TODOS_V1", JSON.stringify([]));
+    parsedTodos = [];
+  } else {
+    parsedTodos = JSON.parse(localStorageTodos);
+  }
+
+  const [todos, setTodos] = useState(parsedTodos);
   const [searchValue, setSearchValue] = useState("");
   //Estados derivados a partir de estados
   const completedTodos = todos.filter((todo) => !!todo.completed).length; //Doble !! combierte en boleano
@@ -28,18 +40,24 @@ function App() {
   });
 
   //funcion actualizadora del estado completo
+  //funcion que actualiza el estado y el localstorage
+  const saveTodos = (newtodos) => {
+    localStorage.setItem("TODOS_V1", JSON.stringify(newtodos));
+    setTodos(newtodos);
+  };
+
   const completeTodo = (texto) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
     newTodos[todoIndex].completed = true;
-    setTodos(newTodos);
+    saveTodos(newTodos);
   };
 
   const deleteTodo = (texto) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
     newTodos.splice(todoIndex, 1); //metodo splice el indice donde cortar y que posicion quitar
-    setTodos(newTodos);
+    saveTodos(newTodos);
   };
 
   return (
