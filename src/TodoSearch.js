@@ -1,13 +1,13 @@
 import "./TodoSearch.css";
 
-function TodoSearch() {
+function TodoSearch({ searchValue, setSearchValue }) {
   return (
     <input
       placeholder="clean the house"
       className="TodoSearch"
+      value={searchValue}
       onChange={(event) => {
-        console.log(event);
-        console.log(event.target.value);
+        setSearchValue(event.target.value);
       }}
     />
   );

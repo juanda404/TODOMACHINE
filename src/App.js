@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 import { TodoCounter } from "./TodoCounter";
 import { TodoSearch } from "./TodoSearch";
@@ -11,13 +12,19 @@ const defaultTodos = [
   { texto: "Tempor consectetur dol Lorem.", completed: true },
   { texto: "Id est id in excepteur anim adipisicing.", completed: false },
   { texto: "Labore consectetur culpa quis occaecat.", completed: false },
+  { texto: "xxxxxxxxxxxxxxxx.", completed: true },
 ];
 
 function App() {
+  const [todos, setTodos] = useState(defaultTodos);
+  const [searchValue, setSearchValue] = useState("");
+  const completedTodos = todos.filter((todo) => !!todo.completed).length; //Doble !! combierte en boleano
+  const totalTodos = todos.length;
+
   return (
     <>
-      <TodoCounter total={27} completed={16} />
-      <TodoSearch />
+      <TodoCounter total={totalTodos} completed={completedTodos} />
+      <TodoSearch searchValue={searchValue} setSearchValue={setSearchValue} />
       <TodoList>
         {defaultTodos.map((todo) => (
           <TodoItem
