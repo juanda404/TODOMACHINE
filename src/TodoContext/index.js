@@ -23,6 +23,15 @@ function TodoProvider({ children }) {
   });
 
   //funcion actualizadora del estado completo
+  const addTodo = (texto) => {
+    const newTodos = [...todos];
+    newTodos.push({
+      texto,
+      completed: false,
+    });
+    saveTodos(newTodos);
+  };
+
   const completeTodo = (texto) => {
     const newTodos = [...todos];
     const todoIndex = newTodos.findIndex((todo) => todo.texto === texto);
@@ -51,6 +60,7 @@ function TodoProvider({ children }) {
         deleteTodo,
         openModal,
         setOpenModal,
+        addTodo,
       }}
     >
       {children}
