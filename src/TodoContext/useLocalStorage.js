@@ -26,14 +26,14 @@ function useLocalStorage(itemName, initialValue) {
         setError(true);
       }
     }, 2000);
-  }, []);
+  }, [itemName, initialValue]);
 
   //funcion que actualiza el estado y el localstorage
   const saveItem = (newItem) => {
     localStorage.setItem(itemName, JSON.stringify(newItem));
     setItem(newItem);
   };
-  console.log(item);
+  // console.log(item);
   return {
     item,
     saveItem,

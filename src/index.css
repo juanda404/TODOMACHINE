@@ -6,6 +6,12 @@
   font-family: "Inter", sans-serif;
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 body {
   background: #f6f9fc;
   color: #0a1a2f;
@@ -13,6 +19,7 @@ body {
   flex-direction: column;
   justify-content: center;
   padding: 40px 20px;
+  min-height: 100vh;
 }
 
 /* CONTENEDOR PRINCIPAL */

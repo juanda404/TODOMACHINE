@@ -10,6 +10,7 @@ import { EmptyTodos } from "../EmptyTodos";
 import { TodoContext } from "../TodoContext";
 import { Modal } from "../Modal";
 import { TodoForm } from "../TodoForm";
+import { Footer } from "../Footer";
 
 function AppUI() {
   const {
@@ -54,6 +55,7 @@ function AppUI() {
           <TodoForm />
         </Modal>
       )}
+      <Footer />
     </>
   );
 }
