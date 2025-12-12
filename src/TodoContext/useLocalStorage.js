@@ -43,3 +43,14 @@ function useLocalStorage(itemName, initialValue) {
 }
 
 export { useLocalStorage };
+
+// const defaultTodos = [
+//   { texto: "Cupidatat voluptate sunim nostrud veniam non.", completed: true },
+//   { texto: "Ex irure et nostrud dolore eat mollit magna.", completed: false },
+//   { texto: "Tempor consectetur dol Lorem.", completed: true },
+//   { texto: "Id est id in excepteur anim adipisicing.", completed: false },
+//   { texto: "Labore consectetur culpa quis occaecat.", completed: false },
+//   { texto: "LALALALA.", completed: true },
+// ];
+// localStorage.setItem('TODOS_V1',JSON.stringify(defaultTodos));
+//localStorage.removeItem('TODOS_V1');

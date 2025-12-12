@@ -10,6 +10,7 @@ body {
   background: #f6f9fc;
   color: #0a1a2f;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   padding: 40px 20px;
 }

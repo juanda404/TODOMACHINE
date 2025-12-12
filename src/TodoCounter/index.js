@@ -1,16 +1,21 @@
+import { TodoContext } from "../TodoContext";
 import "./TodoCounter.css";
+import { useContext } from "react";
 
-function TodoCounter({ total, completed }) {
+function TodoCounter() {
+  const { completedTodos, totalTodos } = useContext(TodoContext);
+
   let message;
 
-  if (total === 0) {
+  if (totalTodos === 0) {
     message = "You don't have any TODOs yet";
-  } else if (total === completed) {
+  } else if (totalTodos === completedTodos) {
     message = "🎉 Congratulations! You have finished all TODOs";
   } else {
     message = (
       <>
-        You have <span>{completed}</span> of <span>{total}</span> TODOs
+        You have <span>{completedTodos}</span> of <span>{totalTodos}</span>{" "}
+        TODOs
       </>
     );
   }
