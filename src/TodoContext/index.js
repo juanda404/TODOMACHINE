@@ -11,7 +11,7 @@ function TodoProvider({ children }) {
     error,
   } = useLocalStorage("TODOS_V1", []);
   const [searchValue, setSearchValue] = useState("");
-  const [openModal, setOpenModal] = useState(true);
+  const [openModal, setOpenModal] = useState(false);
   //Estados derivados a partir de estados
   const completedTodos = todos.filter((todo) => !!todo.completed).length; //Doble !! combierte en boleano
   const totalTodos = todos.length;

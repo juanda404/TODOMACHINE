@@ -1,0 +1,90 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(30, 94, 255, 0.08);
+  animation: fadeIn 0.3s ease;
+}
+/* Label */
+form label {
+  font-size: 1.1rem;
+  color: #0a1a2f;
+  font-weight: 600;
+}
+
+/* Textarea */
+form textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #afcbff;
+  border-radius: 14px;
+  outline: none;
+  resize: none;
+  transition: 0.25s ease;
+}
+
+form textarea:focus {
+  border-color: #1e5eff;
+  box-shadow: 0 0 8px rgba(30, 94, 255, 0.35);
+}
+
+/* Container botones */
+div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* Botón Cancel (rojo) */
+.TodoForm-button--cancel {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-weight: 600;
+}
+
+.TodoForm-button--cancel:hover {
+  background: #d9363e;
+  transform: scale(1.03);
+}
+
+/* Botón Add (azul) */
+.TodoForm-button--add {
+  background: #1e5eff;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-weight: 600;
+}
+
+.TodoForm-button--add:hover {
+  background: #1649c2;
+  transform: scale(1.03);
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
