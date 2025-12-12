@@ -1,11 +1,6 @@
 import { useState } from "react";
-//import "./App.css";
-import { TodoCounter } from "../TodoCounter";
-import { TodoSearch } from "../TodoSearch";
-import { TodoList } from "../TodoList";
-import { TodoItem } from "../TodoItem";
-import { CreateTodoButton } from "../CreateTodoButton";
 import { useLocalStorage } from "./useLocalStorage";
+import { AppUI } from "./AppUI";
 
 // const defaultTodos = [
 //   { texto: "Cupidatat voluptate sunim nostrud veniam non.", completed: true },
@@ -44,24 +39,16 @@ function App() {
     newTodos.splice(todoIndex, 1); //metodo splice el indice donde cortar y que posicion quitar
     saveTodos(newTodos);
   };
-
   return (
-    <>
-      <TodoCounter total={totalTodos} completed={completedTodos} />
-      <TodoSearch searchValue={searchValue} setSearchValue={setSearchValue} />
-      <TodoList>
-        {searchedTodos.map((todo) => (
-          <TodoItem
-            key={todo.texto}
-            texto={todo.texto}
-            completed={todo.completed}
-            onCompleted={() => completeTodo(todo.texto)}
-            onDelete={() => deleteTodo(todo.texto)}
-          />
-        ))}
-      </TodoList>
-      <CreateTodoButton />
-    </>
+    <AppUI
+      completedTodos={completedTodos}
+      totalTodos={totalTodos}
+      searchValue={searchValue}
+      setSearchValue={setSearchValue}
+      searchedTodos={searchedTodos}
+      completeTodo={completeTodo}
+      deleteTodo={deleteTodo}
+    />
   );
 }
 
