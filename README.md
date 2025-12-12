@@ -1,20 +1,27 @@
-# Repositorio base del Curso de Introducción a React.js en Platzi
+# 📝 TODO App
 
-¡Hola, Platzinauta!
+A modern task management application built with React, allowing you to create, complete, and delete tasks intuitively.
 
-En este repositorio encontrarás el código de todas las clases del [Curso de Introducción a React.js](https://platzi.com/reactjs). Para empezar solo debes clonar este repositorio (`git clone`), instalar sus dependencias (`npm i`) y ejecutar la aplicación (`npm start`).
+![TODO APP screenshot](./src/assets/app1.png)
 
-La rama principal contiene el código con el que eempezamos el curso. En las demás ramas encontrarás el código de las siguientes clases y finalmente el deploy de la aplicación.
+## 🚀 Features
 
-¡Mucha suerte aprendiendo React! #NuncaParesDeAprender
+- ✅ Create new tasks
+- ✅ Mark tasks as completed
+- ✅ Delete tasks
+- ✅ Real-time task search
+- ✅ Data persistence with LocalStorage
+- ✅ Responsive design
+- ✅ Loading animations (skeleton loading)
+- ✅ State management (loading, error, empty)
 
-## Getting Started with Create React App
+## 🛠️ Technologies
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
-
-## Available Scripts
-
-In the project directory, you can run:
+- **React** - JavaScript library for building user interfaces
+- **Context API** - Global state management
+- **Custom Hooks** - Reusable logic (`useLocalStorage`)
+- **CSS3** - Styling and animations
+- **LocalStorage** - Data persistence
 
 ### `npm start`
 
@@ -44,32 +51,120 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-## Learn More
+The app will open at [http://localhost:3000](http://localhost:3000)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📁 Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+src/
+├── App/
+│ ├── App.js
+│ ├── AppUI.js
+│ └── AppUI.css
+├── TodoContext/
+│ ├── index.js
+│ └── useLocalStorage.js
+├── TodoCounter/
+│ ├── index.js
+│ └── TodoCounter.css
+├── TodoSearch/
+│ ├── index.js
+│ └── TodoSearch.css
+├── TodoList/
+│ ├── index.js
+│ └── TodoList.css
+├── TodoItem/
+│ ├── index.js
+│ └── TodoItem.css
+├── TodoForm/
+│ ├── index.js
+│ └── TodoForm.css
+├── Modal/
+│ ├── index.js
+│ └── Modal.css
+├── CreateTodoButton/
+│ ├── index.js
+│ └── CreateTodoButton.css
+├── Footer/
+│ ├── index.js
+│ └── Footer.css
+└── index.js
 
-### Code Splitting
+## 🎯 Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. **Add a task**: Click the `+` button and type your task
+2. **Complete a task**: Click the ✓ circle on the left
+3. **Delete a task**: Click the X on the right
+4. **Search tasks**: Use the search bar to filter tasks
 
-### Analyzing the Bundle Size
+## 🎨 Technical Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Context API
 
-### Making a Progressive Web App
+The project uses React Context for global state management:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Task state
+- Loading state
+- Error state
+- Search and filtering.
 
-### Advanced Configuration
+### Custom Hook
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+`useLocalStorage` - Custom hook to sync state with LocalStorage:
 
-### Deployment
+```javascript
+const { item, saveItem, loading, error } = useLocalStorage("TODOS_V1", []);
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Portals
 
-### `npm run build` fails to minify
+React Portals are used to render the modal outside the main DOM tree.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📱 Responsive Design
+
+The application is fully optimized for:
+
+- 📱 Mobile (320px+)
+- 📱 Tablets (768px+)
+- 💻 Desktop (1024px+)
+
+## 🔮 Future Improvements
+
+- [ ] Task categories
+- [ ] Due dates
+- [ ] Priorities (high, medium, low)
+- [ ] Dark mode
+- [ ] Export/Import tasks
+- [ ] Backend with REST API
+- [ ] User authentication
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add: new feature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+Juan David Santamaría
+
+- GitHub: [@juanda404](https://github.com/juanda404)
+- LinkedIn: [Your Name](https://www.linkedin.com/in/juan-david-santamaria/)
+- Instagram: [@juanda404](https://instagram.com/juanda404)
+
+## 🙏 Acknowledgments
+
+- React course by [Platzi](https://platzi.com)
+- React community
+- Icons from [Heroicons](https://heroicons.com)
+
+---
+
+⭐ If you liked this project, give it a star on GitHub!
