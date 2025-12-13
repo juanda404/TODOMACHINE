@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/juanda404/TODOMACHINE.git/static/css/main.731775ca.css",
+    "main.js": "/juanda404/TODOMACHINE.git/static/js/main.10549ee0.js",
+    "index.html": "/juanda404/TODOMACHINE.git/index.html",
+    "main.731775ca.css.map": "/juanda404/TODOMACHINE.git/static/css/main.731775ca.css.map",
+    "main.10549ee0.js.map": "/juanda404/TODOMACHINE.git/static/js/main.10549ee0.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.731775ca.css",
+    "static/js/main.10549ee0.js"
+  ]
+}
