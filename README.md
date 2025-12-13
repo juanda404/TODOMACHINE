@@ -156,7 +156,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 Juan David Santamaría
 
 - GitHub: [@juanda404](https://github.com/juanda404)
-- LinkedIn: [Your Name](https://www.linkedin.com/in/juan-david-santamaria/)
+- LinkedIn: [in/juan-david-santamaria/](https://www.linkedin.com/in/juan-david-santamaria/)
 - Instagram: [@juanda404](https://instagram.com/juanda404)
 
 ## 🙏 Acknowledgments
